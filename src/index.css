@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Colour tokens ─────────────────────────────────────────── */
+:root {
+  --bg-base: #ffffff;
+  --bg-alt:  #f5f3ff;
+}
+.dark {
+  --bg-base: #05050f;
+  --bg-alt:  #080814;
+}
+
+@layer base {
+  html {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    @apply text-gray-900 dark:text-gray-100;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(139,92,246,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(34,211,238,0.05) 0%, transparent 55%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-violet-500;
+    box-shadow: 0 0 20px rgba(139,92,246,0.35), 0 4px 15px rgba(0,0,0,0.4);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 35px rgba(139,92,246,0.65), 0 0 60px rgba(34,211,238,0.18), 0 4px 20px rgba(0,0,0,0.4);
+    @apply brightness-110 scale-[1.02];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-xl border border-violet-500/40 px-5 py-2.5 text-sm font-bold text-violet-700 dark:text-violet-300 transition-all duration-300 hover:border-violet-400/80 hover:bg-violet-500/10 hover:text-violet-600 dark:hover:text-violet-200 focus:outline-none;
+  }
+  .btn-outline:hover {
+    box-shadow: 0 0 18px rgba(139,92,246,0.3);
+  }
+
+  .section-container {
+    @apply mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8;
+  }
+
+  /* Semantic bg utilities that respond to dark mode via CSS vars */
+  .bg-base { background-color: var(--bg-base); }
+  .bg-alt  { background-color: var(--bg-alt);  }
+
+  .card {
+    @apply rounded-2xl border border-violet-500/15 bg-violet-50/60 dark:bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-300;
+    box-shadow: 0 0 20px rgba(139,92,246,0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .card:hover {
+    @apply border-violet-500/35;
+    box-shadow: 0 0 35px rgba(139,92,246,0.14), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+}
+
+/* ── Select / Option native element colours ───────────────── */
+select {
+  background-color: #ffffff;
+  color: #1f2937;
+}
+select option {
+  background-color: #ffffff;
+  color: #1f2937;
+}
+.dark select {
+  background-color: #0e0e1e;
+  color: #f3f4f6;
+}
+.dark select option {
+  background-color: #0e0e1e;
+  color: #f3f4f6;
+}
+
+@layer utilities {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(139,92,246,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .neon-border {
+    border: 1px solid rgba(139,92,246,0.3);
+    box-shadow: 0 0 15px rgba(139,92,246,0.15), inset 0 0 15px rgba(139,92,246,0.04);
+  }
+}
